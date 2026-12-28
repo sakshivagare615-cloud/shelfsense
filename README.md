@@ -1,27 +1,44 @@
-# ShelfSense: Retail Inventory & Supply Chain Intelligence
-Run (Windows PowerShell, inside this folder):
+# 🛒 ShelfSense: Retail Inventory & Supply Chain Intelligence
 
-    py -m venv .venv
-    .\.venv\Scripts\python -m pip install -r requirements.txt
-    .\.venv\Scripts\python -m streamlit run app.py
-    .\.venv\Scripts\python -m pytest
+A multi-page Streamlit dashboard that helps a retailer decide what to reorder, what is overstocked and what sells best.
 
-**Data:** built-in sales, inventory and supplier data are synthetic DEMO data. Findings are not real business results.
-Upload a CSV with: date, store, customer_id, product_id, product, category, qty, price, cost. Inventory and suppliers stay demo.
+**Live demo:** _add your Streamlit link here_
 
-**Method:** reorder point = daily demand x lead time + safety stock (z x std x sqrt(lead)). Model chosen on a validation window, scored on a later test window.
+## Features
+- Sales and profit analysis by product, category and store
+- Inventory status, reorder list and reorder planner (safety stock, EOQ)
+- 7 to 90 day demand forecast, compared with a moving-average baseline
+- Customer segmentation, supplier scorecard and business insights
 
-## Real data
-Download Online Retail II from https://archive.ics.uci.edu/dataset/502/online+retail+ii (CC BY 4.0), then:
+**Tech:** Python, Pandas, NumPy, Plotly, Statsmodels, Streamlit, SQL, Pytest
 
-    .\.venv\Scripts\python -m pip install openpyxl
-    .\.venv\Scripts\python prepare_data.py online_retail_II.xlsx
+## Run locally (Windows PowerShell)
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m streamlit run app.py
+.\.venv\Scripts\python -m pytest
+```
 
-Upload data/processed/sales_app.csv in the sidebar. Scope: top 100 products by units; country is shown as store.
-Cost (70% of price), inventory and suppliers are assumptions or demo. No category field exists.
+## Data
+Built-in sales, inventory and supplier data are **synthetic demo data**, so findings are not real business results.
 
-## Deploy
-Push this folder to GitHub, then on share.streamlit.io create an app from the repo with main file app.py.
+Upload a CSV with these columns: `date, store, customer_id, product_id, product, category, qty, price, cost`.
 
-## Not yet built
-Excel workbook, Power BI report, PDF report.
+### Using a public dataset
+Download [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) (CC BY 4.0), then run:
+```powershell
+.\.venv\Scripts\python prepare_data.py online_retail_II.xlsx
+```
+Upload `data/processed/sales_app.csv` in the sidebar.
+
+## Method
+- Reorder point = daily demand × lead time + safety stock
+- Safety stock = z × daily demand std × √lead time
+- Forecast model is chosen on a validation window and scored on a later test window
+
+## Limitations
+- The converter keeps the top 100 products by units and shows country as store
+- Cost is assumed at 70% of price; the dataset has no category field
+- Inventory and supplier records are demo data
+- Excel workbook, Power BI report and PDF report are not built
