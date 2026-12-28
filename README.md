@@ -2,7 +2,7 @@
 
 A multi-page Streamlit dashboard that helps a retailer decide what to reorder, what is overstocked and what sells best.
 
-**Live demo:** _add your Streamlit link here_
+**Live demo:** https://shelfsense-irgk3fltsgnk3bmhptreib.streamlit.app/
 
 ## Features
 - Sales and profit analysis by product, category and store
